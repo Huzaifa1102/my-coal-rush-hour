@@ -1,54 +1,27 @@
-# COAL Rush Hour Traffic Jam Game
+# COAL taxi pickup and delivery game
 
-A high-performance implementation of the classic **Rush Hour** puzzle game using **Assembly Langauge** and the **Irvine32** library. This project features a custom-built rendering engine, real-time collision detection, and automated puzzle state management to provide a smooth, interactive gaming experience.
+A Windows x86 assembly game built with MASM and the Irvine32 library. Despite the historic repository name, the implementation is a timed grid-based taxi game: drive around a 35×70 map, collect passengers, deliver them, avoid traffic/obstacles, and try to earn a high score. Sound effects and a local leaderboard are included.
 
----
+## Requirements
 
-## Features
+- Windows with Visual Studio C++/MASM build tools.
+- The Irvine32 library and include files configured in the project environment.
+- The `.wav` assets and `leaderboard.txt` in the working directory at runtime.
 
-* **Interactive Gameplay:** Smooth mouse and keyboard controls for moving vehicles and navigating through challenging traffic gridlocks.
-* **Dynamic Graphics:** Real-time rendering using the **Irvine32** library for high-quality 2D visuals and UI elements.
-* **Custom Game Engine:** Built using modular Assembly components, including specialized utilities for color management and coordinate mapping.
-* **Audio Integration:** Features background music and sound effects to enhance player immersion.
-* **State Management:** Robust logic for detecting winning conditions, handling illegal moves, and tracking vehicle orientations (horizontal vs. vertical).
+Open `Projectcopy.sln` in Visual Studio, confirm the MASM/Irvine include and library paths for your installation, choose the x86/Win32 configuration, and build. Run from the project directory so the relative sound and leaderboard paths resolve.
 
----
+## Controls
 
-## Technical Architecture
+- Arrow keys move the taxi.
+- Space picks up or drops off a passenger.
+- `P` pauses and resumes.
 
-The project is structured to separate game logic from the rendering and hardware abstraction layers.
+The game keeps scores in `leaderboard.txt`; it may update that file during play. `save.dat` is a project data file. Keep a backup if you want to preserve local scores.
 
----
+## Project files
 
-## Logic & Algorithms
+- `i240050_AI-B_HuzaifaMudassar_CoalProject.asm` — game logic, map, timing, scoring, sound, and leaderboard.
+- `Projectcopy.sln` / `Projectcopy.vcxproj` — Visual Studio project.
+- `*.wav` — sound effects.
 
-### 1. Grid-Based Movement
-
-The game board is represented as a 2D coordinate system. Logic ensures vehicles only move along their fixed axes (X for horizontal, Y for vertical) and prevents overlapping with other cars or exiting board boundaries.
-
-### 2. Rendering Pipeline
-
-The system utilizes a custom drawing utility built on top of Irvine32 to render the grid and vehicles:
-
-* **Buffer Management:** Draws game states to an off-screen buffer to prevent flickering.
-* **Primitive Drawing:** Custom implementations for drawing rectangles and shapes representing different vehicle types.
-
-### 3. Build & Dependency Management
-
-A dedicated shell script handles the installation of required system libraries to ensure cross-platform compatibility on Linux environments.
-
----
-
-## Getting Started
-
-### Prerequisites
-
-* Irvine32.inc
-* Irvine32.lib
-* Visual Studio Community
-
-
-## Contributors
-
-* **Huzaifa Mudassar**
-* **i24-0050**
+This project targets the original Windows/Irvine32 classroom environment. The checked-in solution is not a portable Linux build.
